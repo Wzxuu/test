@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .form-input-focus {
+                @apply focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none;
+            }
+            .btn-effect {
+                @apply transform transition-all duration-300 hover:scale-[1.02] active:scale-[0.98];
+            }
+            .link-effect {
+                @apply relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-primary after:transition-all hover:after:w-full;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+<div class="relative w-full min-h-screen overflow-hidden">
+    <!-- 背景图片 -->
+    <div class="absolute inset-0 z-0">
+        <img src="public/asset/61328212c9248401ea85376ac26dc37.jpg" width="1800"/>
+        <div class="absolute inset-0 bg-dark/60"></div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+        <!-- 登录卡片 -->
+        <div class="w-full max-w-md bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-2xl">
+            <!-- 标题 -->
+            <div class="text-center mb-8">
+                <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-white mb-2">欢迎回来</h1>
+                <p class="text-gray-200">请登录您的账号以继续</p>
+            </div>
+
+            <!-- 登录表单 -->
+            <form id="loginForm" class="space-y-6">
+                <!-- 用户名 -->
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-100 mb-1">用户名</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa fa-user text-gray-400"></i>
+                        </div>
+                        <input type="text" id="username"
+                               class="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/30 rounded-lg text-white placeholder-gray-400 form-input-focus transition-all"
+                               placeholder="请输入用户名" required>
+                    </div>
+                </div>
+
+                <!-- 密码 -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-100 mb-1">密码</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa fa-lock text-gray-400"></i>
+                        </div>
+                        <input type="password" id="password"
+                               class="w-full pl-10 pr-10 py-3 bg-white/10 border border-white/30 rounded-lg text-white placeholder-gray-400 form-input-focus transition-all"
+                               placeholder="请输入密码" required>
+                        <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 登录按钮 -->
+                <button type="submit"
+                        class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-4 rounded-lg btn-effect shadow-lg hover:shadow-primary/30">
+                    登录
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 右下角链接 -->
+    <div class="absolute bottom-8 left-8 z-10 flex flex-col gap-4">
+        <a href="https://www.jou.edu.cn" target="_blank" rel="noopener noreferrer"
+           class="text-white hover:text-primary link-effect text-sm md:text-base flex items-center gap-1">
+            <span>忘记密码</span>
+            <i class="fa fa-question-circle-o"></i>
+        </a>
+        <a href="https://mail.jou.edu.cn" target="_blank" rel="noopener noreferrer"
+           class="text-white hover:text-primary link-effect text-sm md:text-base flex items-center gap-1">
+            <span>注册账号</span>
+            <i class="fa fa-user-plus"></i>
+        </a>
+    </div>
+</div>
+
+<script>
+    // 密码显示/隐藏切换
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+
+        // 切换图标
+        const icon = togglePassword.querySelector('i');
+        if (type === 'password') {
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+
+    // 表单提交处理
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        // 实际应用中这里会发送到服务器验证
+        alert(`登录信息:\n用户名: ${username}\n密码: ${password}`);
+    });
+
+    // 注册链接处理
+    document.getElementById('registerLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('注册功能将在这里实现');
+    });
+
+    // 添加页面载入动画
+    document.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.add('opacity-100');
+        document.body.classList.remove('opacity-0');
+    });
+</script>
+</body>
+</html>
